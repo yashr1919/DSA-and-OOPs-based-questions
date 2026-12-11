@@ -1,0 +1,44 @@
+Given one meeting room and N meetings represented by two arrays, start and end, where start[i] represents the start time of the ith meeting and end[i] represents the end time of the ith meeting, determine the maximum number of meetings that can be accommodated in the meeting room if only one meeting can be held at a time. A meeting starting at the same time another meeting ends is considered overlapping.
+
+Example 1:
+Input : Start = [1, 3, 0, 5, 8, 5] , End = [2, 4, 6, 7, 9, 9]
+Output : 4
+Explanation : The meetings that can be accommodated in meeting room are (1,2) , (3,4) , (5,7) , (8,9).
+
+Example 2:
+Input : Start = [10, 12, 20] , End = [20, 25, 30]
+Output : 1
+Explanation : Given the start and end time, only one meeting can be held in meeting room.
+
+----------------------------------------------------------------------------
+
+import java.util.*;
+
+class Solution {
+
+    public int maxMeetings(int start[], int end[], int n) {
+
+        // Step 1: Store meeting indexes (ek alag meetings array bnao jisme indexes save hoga)
+        Integer[] meetings = new Integer[n];
+
+        for (int i = 0; i < n; i++) {
+            meetings[i] = i;
+        }
+
+        // Step 2: Sort meetings by ending time (meetings ka indexes lo and uske value ko compare kro and arrange kro warna sirf indexes sort hojayenge)
+        Arrays.sort(meetings, (a, b) -> Integer.compare(end[a], end[b]));
+
+        // Step 3: Select meetings(first wala meeting apne aap select krlo and 2nd meeting se select krna suru kro)
+        int count = 1;
+        int lastEnd = end[meetings[0]];
+
+        for (int i = 1; i < n; i++) {
+            int currentMeeting = meetings[i];
+            if (start[currentMeeting] > lastEnd) {
+                count++;
+                lastEnd = end[currentMeeting];
+            }
+        }
+        return count;
+    }
+}
